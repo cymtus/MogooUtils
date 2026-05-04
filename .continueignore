@@ -1,0 +1,80 @@
+# ============================================================
+# Continue AI 忽略配置 (.continueignore)
+# 用于控制哪些文件不参与代码生成和上下文分析
+# ============================================================
+
+# ---- 构建产物 (Maven) ----
+target/
+build/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ---- 前端构建产物 ----
+frontend/dist/
+frontend/dist-ssr/
+frontend/node_modules/
+frontend/*.local
+
+# ---- 日志文件 ----
+logs/
+*.log
+
+# ---- IDE 配置 (保留 .vscode 中的关键配置) ----
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.factorypath
+.settings/
+.springBeans
+.sts4-cache
+.nbproject/
+/nbbuild/
+/nbdist/
+.nb-gradle/
+
+# ---- 操作系统生成文件 ----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ---- Excel 数据文件 (不参与代码生成) ----
+*.xlsx
+*.xls
+
+# ---- 数据库/环境敏感文件 ----
+*.sql
+application*.yaml
+application*.yml
+application*.properties
+.env
+.env.*
+
+# ---- 临时文件 ----
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ---- Markdown 文档 (设计文档不需要参与代码生成) ----
+docs/*.md
+HELP.md
+README.md
+frontend/README.md
+
+# ---- Git 相关 ----
+.git/
+.gitignore
+.gitattributes
+.continueignore
+
+# ---- Maven Wrapper (非源码) ----
+.mvn/
+
+# ---- 测试报告 ----
+test-report/
+junit/
+*.orig
