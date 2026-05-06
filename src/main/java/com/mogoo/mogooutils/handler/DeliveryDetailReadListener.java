@@ -11,6 +11,7 @@ import org.springframework.util.StringUtils;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Slf4j
 public class DeliveryDetailReadListener extends AnalysisEventListener<DeliveryExcelRow> {
@@ -92,23 +93,32 @@ public class DeliveryDetailReadListener extends AnalysisEventListener<DeliveryEx
         return null;
     }
 
-    private DeliveryDetail convert(DeliveryExcelRow row) {
-        DeliveryDetail d = new DeliveryDetail();
-        d.setDeliveryDate(row.getDeliveryDate());
-        d.setCanteenName(row.getCanteenName());
-        d.setChannel(row.getChannel());
-        d.setProductCategory(row.getProductCategory());
-        d.setProductName(row.getProductName());
-        d.setProductSpec(row.getProductSpec());
-        d.setProductUnit(row.getProductUnit());
-        d.setDeliveryQuantity(row.getDeliveryQuantity());
-        d.setBasePrice(row.getBasePrice());
-        d.setDiscountedPrice(row.getDiscountedPrice());
-        d.setPreSettlementAmount(row.getPreSettlementAmount());
-        d.setDiscountedPreSettlement(row.getDiscountedPreSettlement());
-        d.setUseDate(row.getUseDate());
-        d.setReturnInfo(row.getReturnInfo());
-        d.setRemark(row.getRemark());
-        return d;
+    private DeliveryDetail convert(DeliveryExcelRow excelRow) {
+        DeliveryDetail deliveryDetail = new DeliveryDetail();
+        deliveryDetail.setDeliveryDate(excelRow.getDeliveryDate());
+        deliveryDetail.setCanteenName(excelRow.getCanteenName());
+        deliveryDetail.setChannel(convertNullToEmpty(excelRow.getChannel()));
+        deliveryDetail.setProductCategory(convertNullToEmpty(excelRow.getProductCategory()));
+        deliveryDetail.setProductName(excelRow.getProductName());
+        deliveryDetail.setProductSpec(convertNullToEmpty(excelRow.getProductSpec()));
+        deliveryDetail.setProductUnit(convertNullToEmpty(excelRow.getProductUnit()));
+        deliveryDetail.setDeliveryQuantity(excelRow.getDeliveryQuantity());
+        deliveryDetail.setBasePrice(excelRow.getBasePrice());
+        deliveryDetail.setDiscountedPrice(excelRow.getDiscountedPrice());
+        deliveryDetail.setPreSettlementAmount(excelRow.getPreSettlementAmount());
+        deliveryDetail.setDiscountedPreSettlement(excelRow.getDiscountedPreSettlement());
+        deliveryDetail.setUseDate(excelRow.getUseDate());
+        deliveryDetail.setReturnInfo(convertNullToEmpty(excelRow.getReturnInfo()));
+        deliveryDetail.setRemark(convertNullToEmpty(excelRow.getRemark()));
+        return deliveryDetail;
+    }
+
+    /**
+     * 将 null 字符串转换为空字符串，避免数据库插入时字段缺失
+     * @param value 原始字符串值
+     * @return 非 null 的字符串（null 转为 ""）
+     */
+    private String convertNullToEmpty(String value) {
+        return Objects.requireNonNullElse(value, "");
     }
 }

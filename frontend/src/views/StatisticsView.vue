@@ -66,6 +66,32 @@
         style="width: 100%"
         empty-text="请选择日期范围后查询"
       >
+        <!-- 可展开行 -->
+        <el-table-column type="expand">
+          <template #default="{ row }">
+            <div class="expand-content">
+            <el-table
+              :data="row.canteenBreakdown"
+              size="small"
+              border
+              style="width: 80%; margin: 10px 20px;"
+            >
+              <el-table-column label="商品名称" width="200" show-overflow-tooltip>
+                <template #default>
+                  <span>{{ row.productName }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column prop="quantity" label="送货数量" width="150" align="right">
+                <template #default="{ row: innerRow }">
+                  <span class="inner-quantity-cell">{{ innerRow.quantity }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column prop="canteenName" label="食堂名称" width="200" show-overflow-tooltip />
+            </el-table>
+            </div>
+          </template>
+        </el-table-column>
+
         <el-table-column type="index" label="#" width="60" align="center" />
         <el-table-column prop="deliveryDate" label="送货日期" width="130" align="center">
           <template #default="{ row }">
@@ -79,13 +105,13 @@
             <span class="quantity-cell">{{ row.totalQuantity }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="canteenCount" label="涉及食堂数" width="110" align="center">
+        <!-- <el-table-column prop="canteenCount" label="涉及食堂数" width="110" align="center">
           <template #default="{ row }">
             <el-badge :value="row.canteenCount" :max="99" type="primary">
               <span class="canteen-badge-placeholder" />
             </el-badge>
           </template>
-        </el-table-column>
+        </el-table-column> -->
       </el-table>
 
       <div v-if="tableData.length > pageSize" class="pagination-wrap">
@@ -105,12 +131,12 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import * as echarts from 'echarts'
-import { getDailySummary, exportSummary } from '@/api/index.js'
+import { getDailySummaryDetail, exportSummary } from '@/api/index.js'
 
 /* ── 筛选 ── */
 const today = new Date().toISOString().slice(0, 10)
-const sevenDaysAgo = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10)
-const dateRange  = ref([sevenDaysAgo, today])
+const tenDaysLater = new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10)
+const dateRange  = ref([today, tenDaysLater])
 const productName = ref('')
 
 /* ── 数据 ── */
@@ -208,7 +234,7 @@ const handleQuery = async () => {
   }
   loading.value = true
   try {
-    const res = await getDailySummary({
+    const res = await getDailySummaryDetail({
       startDate: dateRange.value[0],
       endDate:   dateRange.value[1],
       productName: productName.value || undefined
@@ -223,7 +249,7 @@ const handleQuery = async () => {
 }
 
 const handleReset = () => {
-  dateRange.value  = [sevenDaysAgo, today]
+  dateRange.value  = [today, tenDaysLater]
   productName.value = ''
   tableData.value  = []
 }
@@ -312,5 +338,17 @@ const handleExport = () => {
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: flex-end;
+}
+
+/* 展开行样式 */
+.expand-content {
+  background: #fafcff;
+  padding: 10px 0;
+}
+
+.inner-quantity-cell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #059669;
 }
 </style>

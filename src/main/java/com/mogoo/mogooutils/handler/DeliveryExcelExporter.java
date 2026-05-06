@@ -5,6 +5,7 @@ import com.alibaba.excel.write.metadata.style.WriteCellStyle;
 import com.alibaba.excel.write.metadata.style.WriteFont;
 import com.alibaba.excel.write.style.HorizontalCellStyleStrategy;
 import com.mogoo.mogooutils.dto.DailyProductSummaryDTO;
+import com.mogoo.mogooutils.dto.DailyProductSummaryExportRow;
 import com.mogoo.mogooutils.entity.DeliveryDetail;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.poi.ss.usermodel.HorizontalAlignment;
@@ -32,13 +33,25 @@ public class DeliveryExcelExporter {
     }
 
     /**
-     * 导出统计汇总 Excel
+     * 导出统计汇总 Excel（按日汇总）
      */
     public static void exportSummary(HttpServletResponse response, List<DailyProductSummaryDTO> data, String filename) throws IOException {
         setResponseHeader(response, filename);
         EasyExcel.write(response.getOutputStream(), DailyProductSummaryDTO.class)
                 .registerWriteHandler(buildStyleStrategy())
                 .sheet("每日汇总")
+                .doWrite(data);
+    }
+
+    /**
+     * 导出统计汇总 Excel（含食堂明细，按行展开）
+     */
+    public static void exportSummaryWithCanteen(HttpServletResponse response, List<DailyProductSummaryExportRow> data, String filename) throws IOException {
+        setResponseHeader(response, filename);
+        EasyExcel.write(response.getOutputStream(), DailyProductSummaryExportRow.class)
+                .registerWriteHandler(buildStyleStrategy())
+                .registerWriteHandler(new DeliverySummaryMergeStrategy(data))
+                .sheet("每日汇总明细")
                 .doWrite(data);
     }
 

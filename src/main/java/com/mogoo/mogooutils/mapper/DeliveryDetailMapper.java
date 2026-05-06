@@ -11,6 +11,7 @@ import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface DeliveryDetailMapper extends BaseMapper<DeliveryDetail> {
@@ -29,6 +30,28 @@ public interface DeliveryDetailMapper extends BaseMapper<DeliveryDetail> {
             ORDER BY delivery_date DESC, total_quantity DESC
             """)
     List<DailyProductSummaryDTO> queryDailySummary(
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate,
+            @Param("productName") String productName
+    );
+
+    /**
+     * 查询每日商品各食堂送货明细
+     */
+    @Select("""
+            SELECT
+                delivery_date         AS deliveryDate,
+                product_name          AS productName,
+                product_unit          AS productUnit,
+                canteen_name          AS canteenName,
+                SUM(delivery_quantity) AS quantity
+            FROM t_delivery_detail
+            WHERE delivery_date BETWEEN #{startDate} AND #{endDate}
+              AND (#{productName} IS NULL OR product_name LIKE CONCAT('%', #{productName}, '%'))
+            GROUP BY delivery_date, product_name, product_unit, canteen_name
+            ORDER BY delivery_date DESC, product_name, product_unit, canteen_name
+            """)
+    List<Map<String, Object>> queryCanteenDetails(
             @Param("startDate") LocalDate startDate,
             @Param("endDate") LocalDate endDate,
             @Param("productName") String productName

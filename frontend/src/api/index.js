@@ -37,8 +37,13 @@ export const exportDetails = (params) => {
   window.open(`/api/details/export?${query.toString()}`)
 }
 
+/* ─── 变更日志 ───────────────────────────────── */
+export const getChangeLogs = (params) => http.get('/logs/change', { params })
+
 /* ─── 统计查询 ───────────────────────────────── */
 export const getDailySummary = (params) => http.get('/statistics/daily', { params })
+
+export const getDailySummaryDetail = (params) => http.get('/statistics/daily-detail', { params })
 
 export const exportSummary = (params) => {
   const query = new URLSearchParams()

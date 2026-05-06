@@ -137,10 +137,8 @@ import { ref, reactive, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getDetails, exportDetails } from '@/api/index.js'
 
-const today = new Date().toISOString().slice(0, 10)
-
 const filters = reactive({
-  deliveryDate: today,
+  deliveryDate: null,
   canteenName: '',
   productName: '',
   channel: ''
@@ -170,7 +168,7 @@ const handleQuery = async () => {
 }
 
 const handleReset = () => {
-  filters.deliveryDate = today
+  filters.deliveryDate = null
   filters.canteenName  = ''
   filters.productName  = ''
   filters.channel      = ''

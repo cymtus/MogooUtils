@@ -1,7 +1,7 @@
 <script setup>
 import { useRouter, useRoute } from 'vue-router'
 import { computed } from 'vue'
-import { Document, Upload, DataAnalysis } from '@element-plus/icons-vue'
+import { Document, Upload, DataAnalysis, Memo } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -11,7 +11,8 @@ const activeMenu = computed(() => route.path)
 const menuItems = [
   { path: '/details', title: '送货明细', icon: Document },
   { path: '/import', title: '数据导入', icon: Upload },
-  { path: '/statistics', title: '统计看板', icon: DataAnalysis }
+  { path: '/statistics', title: '统计看板', icon: DataAnalysis },
+  { path: '/logs', title: '变更日志', icon: Memo }
 ]
 
 const handleSelect = (path) => {
